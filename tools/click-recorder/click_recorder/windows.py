@@ -61,6 +61,54 @@ def find_windows(pattern: str, visible_only: bool = True) -> list[WindowRef]:
     return [w for w in list_windows(visible_only) if rx.search(w.title)]
 
 
+def find_by_process(process_name: str, visible_only: bool = True) -> list[WindowRef]:
+    """按进程名找窗口(主窗面积最大者优先)。
+    窗口标题会变化(版本/后缀), 按进程名最稳——避免标题失效导致软件 bug。
+    process_name 可不带 .exe 后缀。"""
+    import subprocess
+    name = process_name if process_name.lower().endswith(".exe") else process_name + ".exe"
+    try:
+        out = subprocess.run(
+            ["tasklist", "/FI", f"IMAGENAME eq {name}", "/FO", "CSV", "/NH"],
+            capture_output=True, text=True, errors="ignore").stdout
+    except Exception:
+        return []
+    pids = set()
+    for line in out.splitlines():
+        parts = [p.strip('"') for p in line.split(",")]
+        if len(parts) >= 2 and parts[1].isdigit():
+            pids.add(int(parts[1]))
+    if not pids:
+        return []
+    wins: list[tuple[int, WindowRef]] = []
+
+    def _cb(hwnd, _):
+        if visible_only and not win32gui.IsWindowVisible(hwnd):
+            return
+        try:
+            _, pid = win32process.GetWindowThreadProcessId(hwnd)
+        except Exception:
+            return
+        if pid not in pids:
+            return
+        title = win32gui.GetWindowText(hwnd)
+        if not title:
+            return
+        try:
+            r = win32gui.GetWindowRect(hwnd)
+            area = max(0, r[2] - r[0]) * max(0, r[3] - r[1])
+        except Exception:
+            area = 0
+        if area > 0:
+            wins.append((area, WindowRef(title=title, hwnd=hwnd, process=str(pid),
+                                         class_name=win32gui.GetClassName(hwnd))))
+        return
+
+    win32gui.EnumWindows(_cb, None)
+    wins.sort(key=lambda x: -x[0])
+    return [w[1] for w in wins]
+
+
 def activate(hwnd: int) -> bool:
     """聚焦/激活窗口（还原后置前）。"""
     try:

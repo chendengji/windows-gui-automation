@@ -25,7 +25,7 @@ import pyautogui
 
 from . import windows
 from .keys import name_to_keyboard_key
-from .model import (BaseStep, ClickStep, KeyStep, Macro, WaitForStep, render)
+from .model import (BaseStep, ClickStep, KeyStep, Macro, ShotStep, WaitForStep, render)
 
 
 # ---------------------------------------------------------------------------
@@ -75,6 +75,8 @@ def step_desc(step: BaseStep) -> str:
         else:
             loc = ""
         return f"点击 '{(step.label or '(未命名)')}' @({step.x},{step.y}){loc} {step.button}"
+    if isinstance(step, ShotStep):
+        return f"截图 '{render(step.file, _CTX.params)}'"
     if isinstance(step, WaitForStep):
         return f"等待[{step.kind}] '{step.target}'（{step.timeout}s）"
     if step.type == "wait_for":
@@ -96,7 +98,17 @@ _CTX = _Ctx({})
 
 
 def _resolve_window(macro: Macro, ctx: _Ctx) -> bool:
-    """解析目标窗口：先试记录的 hwnd，失效则按标题正则找。"""
+    """解析目标窗口：优先进程名(标题会变化, 按进程名最稳)，再试记录的 hwnd，最后按标题正则。"""
+    proc = getattr(macro.window, "process", "")
+    if proc:
+        try:
+            found = windows.find_by_process(proc)
+            if found:
+                ctx.hwnd = found[0].hwnd
+                ctx.rect = windows.get_window_placement(ctx.hwnd)
+                return True
+        except Exception:
+            pass
     if macro.window.hwnd:
         try:
             import win32gui
@@ -153,9 +165,30 @@ def _wait_for(step: WaitForStep, dry_run: bool) -> None:
     deadline = time.time() + max(step.timeout, 0.1)
     while True:
         if step.kind in ("window", "window_gone"):
-            hit = bool(_find_by_title(pattern))
+            hits = _find_by_title(pattern)
+            hit = bool(hits)
             ok = hit if step.kind == "window" else not hit
             if ok:
+                # 命中 window 时置前目标窗口, 避免后续点击落主窗(对话框被遮挡)
+                if step.kind == "window" and hits:
+                    try:
+                        import ctypes, ctypes.wintypes
+                        u = ctypes.windll.user32
+                        best, best_area = None, 0
+                        for w in hits:
+                            r = ctypes.wintypes.RECT()
+                            u.GetWindowRect(w.hwnd, ctypes.byref(r))
+                            area = (r.right - r.left) * (r.bottom - r.top)
+                            if area > best_area:
+                                best_area, best = area, w.hwnd
+                        if best:
+                            u.ShowWindow(best, 9)  # SW_RESTORE
+                            u.SetWindowPos(best, -1, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0040)  # HWND_TOPMOST + NOMOVE|NOSIZE|SHOWWINDOW
+                            u.BringWindowToTop(best)
+                            u.SetForegroundWindow(best)
+                            time.sleep(0.2)
+                    except Exception:
+                        pass
                 return
         elif step.kind == "image":
             try:
@@ -187,17 +220,51 @@ def _execute(step: BaseStep, macro: Macro, ctx: _Ctx, controller, dry_run: bool,
     if dry_run:
         return
 
+    # shot: 关键过程截图存档到 PICTURE(规范命名)
+    if isinstance(step, ShotStep) or step.type == "shot":
+        try:
+            import os
+            from PIL import ImageGrab
+            img = ImageGrab.grab()
+            fname = render(step.file, params) + ".png"
+            pdir = render(step.dir, params)
+            os.makedirs(pdir, exist_ok=True)
+            path = os.path.join(pdir, fname)
+            img.save(path)
+            print(f"  [shot] 截图已存 {path}")
+        except Exception as e:
+            print(f"  [shot] 截图失败: {e}")
+        return
+
     focus = step.auto_focus and ctx.hwnd
     if isinstance(step, ClickStep):
         if focus:
             windows.activate(ctx.hwnd)
         x, y = _click_xy(step, macro, ctx)
+        # ensure_check: 像素检查勾选状态(勾选=暗/未勾选=亮), 未勾选才点, 已勾选跳过
+        if step.type == "ensure_check":
+            try:
+                from PIL import ImageGrab
+                img = ImageGrab.grab(bbox=(x - 2, y - 2, x + 3, y + 3)).convert("RGB")
+                data = list(img.getdata())
+                lum = sum(sum(p) for p in data) // len(data)
+                if lum < 600:
+                    print(f"  [ensure_check] ({x},{y}) 已勾选(lum={lum}) 跳过")
+                else:
+                    pyautogui.click(x, y)
+                    print(f"  [ensure_check] ({x},{y}) 未勾选(lum={lum}) 点击")
+            except Exception as e:
+                print(f"  [ensure_check] 读取像素失败: {e}")
+            return
         try:
             pyautogui.moveTo(x, y, duration=0.06)
         except Exception:
             pass
         btn = step.button if step.button in ("left", "right", "middle") else "left"
-        pyautogui.click(x, y, button=btn)
+        if step.type == "dblclick":
+            pyautogui.doubleClick(x, y, button=btn)
+        else:
+            pyautogui.click(x, y, button=btn)
         return
 
     if step.type == "key_type":
@@ -249,8 +316,10 @@ def _print_step(i: int, total: int, step: BaseStep, dry_run: bool) -> str:
 
 
 def replay(macro: Macro, *, dry_run: bool = False, speed: float = 1.0,
-           params: dict | None = None) -> None:
-    """重放宏。params 可覆盖/补充 macro.params（运行时注入）。"""
+           params: dict | None = None, start_from: int = 1,
+           stop_at: int | None = None) -> None:
+    """重放宏。params 可覆盖/补充 macro.params（运行时注入）。
+    start_from：从第 N 步开始（断点恢复）；stop_at：执行到第 N 步停止（分段+关键检查点）。"""
     _CTX.params = {**macro.params, **(params or {})}
     steps = macro.steps
     head = f"[重放] 宏 '{macro.name}' — 窗口 '{macro.window.title}' — {len(steps)} 步"
@@ -268,7 +337,7 @@ def replay(macro: Macro, *, dry_run: bool = False, speed: float = 1.0,
         # dry-run 为即时预览，不亮界面提醒（避免刷屏提示）
         for i, s in enumerate(macro.pre_actions, 1):
             print(f"  [预{i}/{len(macro.pre_actions)}] {_print_step(0,0,s,True)}  (pre_action)")
-        for i, s in enumerate(steps, 1):
+        for i, s in enumerate(steps[max(0, start_from - 1):stop_at], start_from):
             _print_step(i, len(steps), s, True)
         print("[重放] (dry-run) 完成")
         return
@@ -295,7 +364,7 @@ def replay(macro: Macro, *, dry_run: bool = False, speed: float = 1.0,
 
             # 主循环
             for _ in range(max(1, macro.loop_count)):
-                for i, s in enumerate(steps, 1):
+                for i, s in enumerate(steps[max(0, start_from - 1):stop_at], start_from):
                     detail = _print_step(i, len(steps), s, False)
                     _remind(detail)  # 逐步提示当前动作（节流，fire-and-forget）
                     if s.delay_before > 0:
