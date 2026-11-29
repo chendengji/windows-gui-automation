@@ -5,7 +5,7 @@ import * as path from "node:path";
 import * as os from "node:os";
 
 // 屏幕悬浮界面提醒脚本（四边呼吸发光边框 + 顶部居中面板；不抢焦点 / 鼠标穿透 / 自动淡出）
-const SCRIPT = path.join(os.homedir(), ".pi", "agent", "scripts", "screen_reminder.py");
+const SCRIPT = path.join(os.homedir(), ".pi", "agent", "packages", "windows-gui-automation", "skills", "windows-automation", "tools", "screen-reminder", "screen_reminder.py");
 
 // 自动感知已由守护进程承担（screen_reminder.py 自行监控 pi session，
 // 检测 automation_* 工具调用并自动变换提示文字）——扩展只负责：

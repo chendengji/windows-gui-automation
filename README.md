@@ -1,70 +1,33 @@
-# windows-gui-automation — Windows GUI 自动化的**决策层**技能包
+# windows-gui-automation — Windows GUI 自动化 pi 包
 
-社区项目大多在做**技术层面**的 GUI 操作（点击、输入、读屏），很少有人做**决策层面**：
-agent 面对不同软件和任务，不知道**该用什么工具、走什么操作流程**。本包补的就是这一层。
+> Pi 包：决策层技能 + 落地工具 + pi 扩展，作为一个整体分发（符合 pi 包规范：`package.json` 声明 `pi.skills` + `pi.extensions`）。
 
-> 不是又一个 GUI 操作库，而是**选型与流程决策知识 + 一条可落地的纯坐标链路**。
-
-## 核心内容
+## 包内容（全部工具统一在技能目录 `tools/`）
 
 | 组件 | 作用 |
 |------|------|
-| `skills/windows-automation/SKILL.md` | **决策主干**：UI 可探测（元素树）还是纯坐标？什么情况用什么工具、一般怎么走、窗口管理、作业交互、红线。不含 MCP 工具用法细节（见社区文档） |
-| `tools/click-recorder/` | 分支 B 的落地工具：录制采集真值 → 人工叙述流程线路与逻辑 → agent 固化成脚本入库 |
-| `tools/gui-calibrate/` | 坐标标定工具（红点靶区 + 色掩码定位 + 仿射标定）：量出截图像素↔屏幕坐标映射，`scan`/`locate` 主动靶定位 |
-| `tools/screen-reminder/` | 界面操作状态提醒：四边呼吸发光 + 顶部居中面板，不抢焦点、点击穿透、daemon 自动感知 |
+| `skills/windows-automation/SKILL.md` | **决策主干**：三路决策（元素树 MCP / 用户交互录制 / agent 自主主动靶）+ 一般步骤 + 组件处理 + 检查节点 + 红线 |
+| `skills/windows-automation/TOOLS.md` | 工具登记表（单一事实来源） |
+| `skills/windows-automation/tools/` | **统一工具目录**：`win_input/checkbox/ocr_text/winprobe` + `click-recorder/` + `gui-calibrate/` + `screen-reminder/` |
+| `skills/windows-automation/tools/click-recorder/launcher` | 与目录无关的启动器（`CLICK_RECORDER_HOME` 覆盖项目根） |
 | `extensions/screen-reminder.ts` | pi 扩展：注册 `screen_reminder` 工具（start/set/stop/status） |
-| `launchers/click-recorder` | 与目录无关的启动器（`CLICK_RECORDER_HOME` 覆盖安装位置） |
 
-## 分支 B 的三段链路
+## 工具一览（`skills/windows-automation/tools/`）
 
-```
-① 录制采集真值        →   ② 人工叙述流程线路与逻辑    →   ③ agent 固化成脚本入库
-   人真点一遍                  人写自然语言（flow_note）        upgrade 生成 .py + 补分支
-```
-
-**② 不可省**：真值里没有线路与意图（哪些步是登录、等什么窗口、失败怎么重试、循环几次）。
-跳过②的脚本只有动作没有逻辑，换一次数据就要重录。
-
-## 脚本库（不"用了就丢"）
-
-```
-~/.pi/gui-macros/
-├── index.json              # 登记表：agent 靠它检索既有脚本
-└── <软件slug>/<场景slug>.{json,py}
-```
-
-key = `<软件>/<场景>`。索引项含软件名、窗口标题、坐标模式、`flow_note`、参数列表、录制时窗口矩形。
-**动手前先 `cr search`，不是重新录制。**
-
-## 跨显示器 / 分辨率 / DPI
-
-录制自动算**窗口客户区归一化比例坐标**（`xf`/`yf` ∈ [0,1]）→ `coordinate_mode="normalized"`，
-重放按**当前**窗口尺寸换算，换显示器/改分辨率/改 DPI 都不用管。
-
-旧 `exact` 宏用 `cr rebase <key>` 一次性改造成 `normalized`（保留 `x`/`y` 备查）。
+| 工具 | 干什么 |
+|------|--------|
+| `win_input.py` | 鼠标/键盘/输入（click/type/paste/setfield/...） |
+| `checkbox.py` | 读勾选框状态（像素亮度） |
+| `ocr_text.py` | 区域 OCR 读文本 |
+| `winprobe.py` | 枚举窗口/检测/关闭弹窗 |
+| `click-recorder/` | 路 B 录制采集真值 → 固化脚本；路 C 重放 |
+| `gui-calibrate/` | 坐标标定（红点靶 + 色掩码 + 仿射） |
+| `screen-reminder/` | 界面提醒实现（扩展 SCRIPT 指向此） |
 
 ## 安装
 
-```bash
-# 1) 工具：把各工具放到任意稳定位置
-cp -r tools/click-recorder ~/Dev/tools/click-recorder
-#    搬家只需设环境变量，已固化的脚本同样生效
-export CLICK_RECORDER_HOME=$HOME/Dev/tools/click-recorder
-
-cp tools/gui-calibrate/gui_calibrate.py ~/Dev/tools/gui-calibrate.py
-cp -r tools/screen-reminder/screen_reminder.py tools/screen-reminder/screen_reminder_auto.py \
-   tools/screen-reminder/wmcp_reminder ~/Dev/tools/
-
-# 2) 启动器：放任意在 PATH 里的目录（例 ~/.pi/agent/scripts）
-install -m755 launchers/click-recorder ~/.pi/agent/scripts/click-recorder
-
-# 3) 技能：把 skills/ 拷进你的 agent 技能目录
-cp -r skills/windows-automation <你的技能目录>/
-
-# 4) pi 扩展（可选，提供 screen_reminder 工具）：
-#    把 extensions/screen-reminder.ts 放进 pi 的扩展目录
-```
+- 作为 pi 包：`pi install git:github.com/chendengji/windows-gui-automation`（或本地 `~/.pi/agent/packages/`）。
+- pi 从 `package.json` 的 `pi.skills` 自动发现技能、`pi.extensions` 自动加载扩展。
 
 ## 命令
 
@@ -77,7 +40,7 @@ cr upgrade WPS/导出pdf                       # 固化成 .py 入库
 cr rebase WPS/导出pdf                        # 坐标改造（换显示器前）
 ```
 
-`cr` = `bash ~/.pi/agent/scripts/click-recorder`。
+`cr` = `bash <技能目录>/tools/click-recorder/launcher`（相对技能目录：`tools/click-recorder/launcher`）。
 
 ## 设计边界
 

@@ -166,7 +166,7 @@ triggers: [窗口, 桌面, 自动化, 点击, 输入, 浏览器, 截图, 录制,
 
 ### 5.2 命令
 
-统一用启动器（不依赖当前目录）：`bash ~/.pi/agent/scripts/click-recorder <子命令>`，建议 `alias cr='...'`。**完整子命令清单与默认项目根见 `TOOLS.md` §四**。
+统一用启动器（不依赖当前目录）：`bash tools/click-recorder/launcher <子命令>`，建议 `alias cr='...'`。**完整子命令清单与默认项目根见 `TOOLS.md` §四**。
 
 **常用五条**：`cr search <词>`（★动手前先检索）→ `cr show <key>`（看步骤/叙述）→ `cr play <key> --dry-run`（首跑必做）→ `cr upgrade <key>`（固化）→ `cr run <key>`（路 C 重放）。
 

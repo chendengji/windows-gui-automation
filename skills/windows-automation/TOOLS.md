@@ -1,6 +1,6 @@
 # 工具登记表（单一事实来源）
 
-> **agent 不知道该用什么工具时查这里**。全部工具**统一装在 `~/.agents/skills/windows-automation/tools/`**（单一副本，别在 `~/.pi/agent/scripts/` 或 `packages/` 再放一份）。SKILL.md 只讲"何时用哪路"，工具的位置/调用/用途看本表。
+> **agent 不知道该用什么工具时查这里**。全部工具**统一装在技能目录 `tools/`**（单一副本，随技能包分发；别在 `~/.pi/agent/scripts/` 或其他地方再放一份）。SKILL.md 只讲"何时用哪路"，工具的位置/调用/用途看本表。
 
 ## 一、通用工具（`tools/`，跨场景通用，参数化）
 
@@ -56,11 +56,11 @@ uv run --with numpy --with pillow python gui_calibrate.py <子命令>
 
 ## 四、click-recorder（`tools/click-recorder/`，路 B/C）
 
-统一用启动器（不依赖当前目录）：`bash ~/.pi/agent/scripts/click-recorder <子命令>`。它按
-`CLICK_RECORDER_HOME` → **默认 `$HOME/.agents/skills/windows-automation/tools/click-recorder`** 解析项目根；搬家只改这一个环境变量。
+统一用启动器（不依赖当前目录）：`bash tools/click-recorder/launcher <子命令>`。它按
+`CLICK_RECORDER_HOME` → **默认 `$HOME/.pi/agent/packages/windows-gui-automation/skills/windows-automation/tools/click-recorder`** 解析项目根；搬家只改这一个环境变量。
 
 ```bash
-alias cr='bash ~/.pi/agent/scripts/click-recorder'      # 建议设别名
+alias cr='bash tools/click-recorder/launcher'      # 建议设别名
 
 cr record --software WPS --scene 导出pdf    # 路B 录制入库（左键+键盘都被录，F9 结束）
 cr list                                       # 列出脚本库全部条目
