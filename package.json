@@ -1,0 +1,11 @@
+{
+  "name": "windows-gui-automation",
+  "version": "0.1.0",
+  "description": "Windows GUI 自动化技能与工具：决策层技能 + click-recorder + gui-calibrate + screen-reminder",
+  "license": "MIT",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./extensions/screen-reminder.ts"],
+    "skills": ["./skills"]
+  }
+}
