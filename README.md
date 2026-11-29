@@ -11,9 +11,10 @@ agent 面对不同软件和任务，不知道**该用什么工具、走什么操
 |------|------|
 | `skills/windows-automation/SKILL.md` | **决策主干**：UI 可探测（元素树）还是纯坐标？什么情况用什么工具、一般怎么走、窗口管理、作业交互、红线。不含 MCP 工具用法细节（见社区文档） |
 | `tools/click-recorder/` | 分支 B 的落地工具：录制采集真值 → 人工叙述流程线路与逻辑 → agent 固化成脚本入库 |
+| `tools/gui-calibrate/` | 坐标标定工具（红点靶区 + 色掩码定位 + 仿射标定）：量出截图像素↔屏幕坐标映射，`scan`/`locate` 主动靶定位 |
+| `tools/screen-reminder/` | 界面操作状态提醒：四边呼吸发光 + 顶部居中面板，不抢焦点、点击穿透、daemon 自动感知 |
+| `extensions/screen-reminder.ts` | pi 扩展：注册 `screen_reminder` 工具（start/set/stop/status） |
 | `launchers/click-recorder` | 与目录无关的启动器（`CLICK_RECORDER_HOME` 覆盖安装位置） |
-
-界面提醒（四边呼吸发光 + 顶部居中面板）由独立仓库 [`screen-reminder`](https://github.com/chendengji/screen-reminder) 提供，本包不重复收录。
 
 ## 分支 B 的三段链路
 
@@ -46,10 +47,14 @@ key = `<软件>/<场景>`。索引项含软件名、窗口标题、坐标模式�
 ## 安装
 
 ```bash
-# 1) 工具：把 tools/click-recorder 放到任意稳定位置
+# 1) 工具：把各工具放到任意稳定位置
 cp -r tools/click-recorder ~/Dev/tools/click-recorder
 #    搬家只需设环境变量，已固化的脚本同样生效
 export CLICK_RECORDER_HOME=$HOME/Dev/tools/click-recorder
+
+cp tools/gui-calibrate/gui_calibrate.py ~/Dev/tools/gui-calibrate.py
+cp -r tools/screen-reminder/screen_reminder.py tools/screen-reminder/screen_reminder_auto.py \
+   tools/screen-reminder/wmcp_reminder ~/Dev/tools/
 
 # 2) 启动器：放任意在 PATH 里的目录（例 ~/.pi/agent/scripts）
 install -m755 launchers/click-recorder ~/.pi/agent/scripts/click-recorder
@@ -57,7 +62,8 @@ install -m755 launchers/click-recorder ~/.pi/agent/scripts/click-recorder
 # 3) 技能：把 skills/ 拷进你的 agent 技能目录
 cp -r skills/windows-automation <你的技能目录>/
 
-# 4) 界面提醒：另装 screen-reminder 仓库
+# 4) pi 扩展（可选，提供 screen_reminder 工具）：
+#    把 extensions/screen-reminder.ts 放进 pi 的扩展目录
 ```
 
 ## 命令
