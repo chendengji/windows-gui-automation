@@ -132,7 +132,7 @@ class ClickStep(BaseStep):
     @classmethod
     def from_dict(cls, d: dict) -> "ClickStep":
         c = cls._from_common(d)
-        return cls(type="x_click", x=int(d.get("x", 0)), y=int(d.get("y", 0)),
+        return cls(type=d.get("type", "x_click"), x=int(d.get("x", 0)), y=int(d.get("y", 0)),
                    button=d.get("button", "left"),
                    x_rel=(None if d.get("x_rel") is None else int(d["x_rel"])),
                    y_rel=(None if d.get("y_rel") is None else int(d["y_rel"])),
@@ -186,12 +186,33 @@ class WaitForStep(BaseStep):
                    interval=float(d.get("interval", 0.25)), **c)
 
 
+@dataclass
+class ShotStep(BaseStep):
+    """截图存盘动作(关键过程存档到 PICTURE)。file 为文件名模板(可含 ${sample}), dir 为目标目录。"""
+    type: str = "shot"
+    file: str = ""
+    dir: str = r"D:\\DS5_DATA_SendWave\\PICTURE"
+
+    def to_dict(self) -> dict:
+        d = self._common()
+        d.update({"file": self.file, "dir": self.dir})
+        return d
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "ShotStep":
+        c = cls._from_common(d)
+        return cls(type="shot", file=d.get("file", ""),
+                   dir=d.get("dir", r"D:\\DS5_DATA_SendWave\\PICTURE"), **c)
+
+
 def step_from_dict(d: dict) -> BaseStep:
     t = (d or {}).get("type", "x_click")
     if t in ("key_press", "key_type"):
         return KeyStep.from_dict(d)
     if t == "wait_for":
         return WaitForStep.from_dict(d)
+    if t == "shot":
+        return ShotStep.from_dict(d)
     return ClickStep.from_dict(d)
 
 

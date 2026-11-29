@@ -266,7 +266,7 @@ def run_daemon():
 
     def apply(text, accent, hold_until):
         nonlocal last_set_text
-        co.set_notice_text(text, 'Agent 正在操作电脑')
+        co.set_notice_text(text, '')   # 去掉副标题「Agent 正在操作电脑」，只显示操作文字
         try:
             co.set_accent(accent)
         except Exception:

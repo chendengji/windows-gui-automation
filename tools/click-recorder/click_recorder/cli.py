@@ -352,7 +352,8 @@ def cmd_play(args) -> None:
         k, v = kv.split("=", 1)
         params[k.strip()] = v.strip()
     print(f"[play] key={key}  模式={m.coordinate_mode}")
-    replay(m, dry_run=args.dry_run, speed=args.speed, params=params or None)
+    replay(m, dry_run=args.dry_run, speed=args.speed, params=params or None,
+           start_from=getattr(args, "start", 1), stop_at=getattr(args, "stop", None))
 
 
 def cmd_run(args) -> None:
@@ -371,6 +372,10 @@ def cmd_run(args) -> None:
         extra.append("--dry-run")
     if args.speed and args.speed != 1.0:
         extra += ["--speed", str(args.speed)]
+    if getattr(args, "start", 1) != 1:
+        extra += ["--start", str(args.start)]
+    if getattr(args, "stop", None):
+        extra += ["--stop", str(args.stop)]
     for kv in (args.param or []):
         extra += ["--param", kv]
     rc = subprocess.call([sys.executable, script] + extra)
@@ -528,7 +533,7 @@ def main():
     try:
         replay(macro, dry_run=args.dry_run, speed=args.speed, params=overrides or None)
     except Exception as e:
-        print(f"[失败] {{e}}")
+        print(f"[失败] {e}")
         sys.exit(2)
 
 
@@ -582,6 +587,8 @@ def build_parser() -> argparse.ArgumentParser:
     pl.add_argument("--dry-run", action="store_true", help="只打印步骤不实际点击")
     pl.add_argument("--speed", type=float, default=1.0, help="速度倍率（默认1）")
     pl.add_argument("--param", action="append", metavar="K=V", help="运行时参数（可多次）")
+    pl.add_argument("--start", type=int, default=1, help="从第 N 步开始(断点恢复)")
+    pl.add_argument("--stop", type=int, help="执行到第 N 步停止(分段+关键检查点)")
     pl.set_defaults(fn=cmd_play)
 
     u = sub.add_parser("upgrade", help="生成参数化 Python 编排脚本（固化入库）")
@@ -594,6 +601,8 @@ def build_parser() -> argparse.ArgumentParser:
     rn.add_argument("--dry-run", action="store_true", help="只打印步骤不实际点击")
     rn.add_argument("--speed", type=float, default=1.0, help="速度倍率")
     rn.add_argument("--param", action="append", metavar="K=V", help="运行时参数（可多次）")
+    rn.add_argument("--start", type=int, default=1, help="从第 N 步开始(断点恢复)")
+    rn.add_argument("--stop", type=int, help="执行到第 N 步停止(分段+关键检查点)")
     rn.set_defaults(fn=cmd_run)
 
     rb = sub.add_parser("rebase", help="坐标改造：exact → normalized（跨显示器/分辨率）")
