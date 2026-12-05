@@ -27,6 +27,7 @@ PKG = os.path.dirname(os.path.abspath(__file__))
 
 # 显示/隐藏参数
 HOLD_MS = 4000
+LEAD_GRACE_MS = 20000   # --lead：徽章在提前期及随后动作内保持亮起，防 4s 默认淡出把动作打断
 AUTO_IDLE_MS = 30000        # 无操作 30s 才隐藏（agent 操作期间持续亮）
 CHECK_INTERVAL = 0.1
 
@@ -132,7 +133,14 @@ def _accent_for(name):
     return DEFAULT_ACCENT
 
 
+_SESSION_CACHE = {'t': 0.0, 'path': None}
+
+
 def _find_latest_session():
+    # 1 秒内复用结果：守护主循环 0.1s 一跳，不该每次都递归扫会话目录
+    now = time.time()
+    if _SESSION_CACHE['path'] and now - _SESSION_CACHE['t'] < 1.0:
+        return _SESSION_CACHE['path']
     best, best_mt = None, 0
     try:
         dirs = os.listdir(SESSIONS_ROOT)
@@ -156,6 +164,7 @@ def _find_latest_session():
                 continue
             if mt > best_mt:
                 best_mt, best = mt, p
+    _SESSION_CACHE['t'], _SESSION_CACHE['path'] = now, best
     return best
 
 
@@ -230,9 +239,9 @@ def cmd_start():
     sys.exit(1)
 
 
-def cmd_set(text, hold=False):
+def cmd_set(text, hold=False, lead=0):
     atomic_write(STATUS, {'cmd': 'set', 'text': text, 'hold': bool(hold),
-                          'ts': time.time()})
+                          'lead': float(lead), 'ts': time.time()})
 
 
 def cmd_stop():
@@ -287,8 +296,13 @@ def run_daemon():
             return 'stop'
         if cmd == 'set':
             text = (st.get('text') or '').strip() or '正在操作'
-            hold_until = (float('inf') if st.get('hold')
-                          else time.time() + HOLD_MS / 1000.0)
+            lead = float(st.get('lead') or 0)
+            if st.get('hold'):
+                hold_until = float('inf')
+            elif lead > 0:
+                hold_until = time.time() + LEAD_GRACE_MS / 1000.0
+            else:
+                hold_until = time.time() + HOLD_MS / 1000.0
             apply(text, DEFAULT_ACCENT, hold_until)
         os.remove(STATUS)
         return 'set' if cmd == 'set' else None
@@ -353,9 +367,23 @@ if __name__ == '__main__':
     elif cmd == 'start':
         cmd_start()
     elif cmd == 'set':
-        text = ' '.join(args[1:]) if '--hold' not in args else ' '.join(
-            a for a in args[1:] if a != '--hold')
-        cmd_set(text, hold='--hold' in args)
+        hold, lead, parts = False, 0.0, []
+        i = 1
+        while i < len(args):
+            a = args[i]
+            if a == '--hold':
+                hold = True
+            elif a == '--lead':
+                i += 1
+                if i < len(args):
+                    try:
+                        lead = max(0.0, float(args[i]))
+                    except ValueError:
+                        pass
+            else:
+                parts.append(a)
+            i += 1
+        cmd_set(' '.join(parts), hold=hold, lead=lead)
     elif cmd == 'stop':
         cmd_stop()
     elif cmd == 'status':

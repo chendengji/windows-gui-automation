@@ -21,11 +21,13 @@
 python screen_reminder.py start                 # 任务开始启动常驻 daemon（一次）
 python screen_reminder.py set "正在点击「保存」"  # 每步一句，零输出，4s 自动淡出
 python screen_reminder.py set "正在导出" --hold   # 保持不淡出
+python screen_reminder.py set "将点击确定" --lead 3  # 提前 3s：徽章先亮，调用阻塞 3s 再返回
 python screen_reminder.py status / stop
 ```
 
 - 优先用 agent 工具 `screen_reminder`（`start`/`set`/`status`/`stop`），零输出零等待；脚本化时才走命令行。
 - `set` **零输出零等待**，勿解析其 stdout；daemon 自管生命周期。
+- **将动窗口/鼠标/键盘前先 `--lead 3`**（工具参数 `lead: 3`）：徽章先亮、调用阻塞 3 秒再返回，用户来得及让开，避免抢焦点/抢输入。**不传则仍是原「零输出零等待」行为**，`hold` 优先于 `lead`。
 - 显示面板只有一行操作文字，无固定副标题。
 - 依赖 `wmcp_reminder/`（同目录）；pi 扩展 `extensions/screen-reminder.ts` 以 `__dirname` **相对自身**定位本目录（不硬编码 `$HOME`），技能搬家/改布局无需改扩展。**包目录只放 loader，不放 python 实现**。
 - 详见 SKILL.md §六。

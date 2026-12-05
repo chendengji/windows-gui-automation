@@ -53,7 +53,7 @@ export default function (pi: ExtensionAPI) {
     description:
       "屏幕悬浮界面提醒（四边呼吸发光边框 + 顶部居中面板；不抢焦点、鼠标点击穿透、自动淡出）。" +
       "action: start 启动常驻守护；set \"文本\" 更新提醒（fire-and-forget 零输出，默认 4 秒自动淡出，" +
-      "hold=true 则保持显示）；stop 停止；status 查询。用于 agent 做 Windows GUI 自动化时提示当前操作。",
+      "hold=true 则保持显示；lead=秒数 则先亮徽章并阻塞该秒数后再返回，用于「提前 3 秒告知用户即将操作」）；stop 停止；status 查询。用于 agent 做 Windows GUI 自动化时提示当前操作。",
     promptSnippet: "Show a corner reminder badge on screen",
     promptGuidelines: [
       "Use screen_reminder when starting a Windows GUI automation task to show a corner badge, and stop when done.",
@@ -62,6 +62,7 @@ export default function (pi: ExtensionAPI) {
       action: Type.String({ description: "start | set | stop | status" }),
       text: Type.Optional(Type.String({ description: "提醒文本（action=set 时必填）" })),
       hold: Type.Optional(Type.Boolean({ description: "set 时保持显示不自动淡出" })),
+      lead: Type.Optional(Type.Number({ description: "set 时提前显示的秒数（如 3）：徽章先亮、本次调用阻塞该秒数后再返回，保证「提前 N 秒告知用户不要动鼠标键盘」" })),
     }),
     async execute(_toolCallId, params) {
       const action = params.action;
@@ -70,6 +71,14 @@ export default function (pi: ExtensionAPI) {
         if (!t) return { content: [{ type: "text", text: "text required" }], details: {} };
         const args = ["set", t];
         if (params.hold) args.push("--hold");
+        if (typeof params.lead === "number" && params.lead > 0) {
+          args.push("--lead", String(params.lead));
+          runScript(args);
+          // 徽章已亮 → 阻塞该秒数再返回，使「提前 N 秒」由工具自身强制，
+          // agent 无需记着在 set 与点击之间 sleep（避免抢焦点/抢输入）
+          await new Promise((r) => setTimeout(r, Math.round(params.lead * 1000)));
+          return { content: [{ type: "text", text: "" }], details: {} };
+        }
         runScript(args);
         return { content: [{ type: "text", text: "" }], details: {} };
       }
