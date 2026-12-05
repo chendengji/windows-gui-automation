@@ -1,0 +1,1150 @@
+{
+  "name": "回放",
+  "coordinate_mode": "relative",
+  "created": 1795863655.592,
+  "window": {
+    "title": "DS5-8A/B系列声发射信号分析软件",
+    "process": "AE_DS5",
+    "class_name": "",
+    "hwnd": 0
+  },
+  "steps": [
+    {
+      "type": "shot",
+      "file": "${sample}_01波形打开前",
+      "dir": "D:\\DS5_DATA_SendWave\\PICTURE",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "label": "截图存档",
+      "note": "${sample}_01波形打开前"
+    },
+    {
+      "type": "x_click",
+      "label": "波形文件",
+      "x_rel": 169,
+      "y_rel": 64,
+      "delay_before": 0.3,
+      "auto_focus": true,
+      "note": "点工具栏「波形文件」打开回放文件信息读取"
+    },
+    {
+      "type": "wait_for",
+      "label": "等波形弹窗",
+      "kind": "window",
+      "target": "回放文件信息读取",
+      "timeout": 6,
+      "interval": 0.5,
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "等待「回放文件信息读取」弹窗出现"
+    },
+    {
+      "type": "shot",
+      "file": "${sample}_02波形文件弹窗",
+      "dir": "D:\\DS5_DATA_SendWave\\PICTURE",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "label": "截图存档",
+      "note": "${sample}_02波形文件弹窗"
+    },
+    {
+      "type": "dblclick",
+      "label": "双击数据条目",
+      "x_rel": 791,
+      "y_rel": 331,
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "note": "双击条目(直接加载)"
+    },
+    {
+      "type": "x_click",
+      "label": "打开",
+      "x_rel": 1157,
+      "y_rel": 326,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点「打开」加载波形"
+    },
+    {
+      "type": "wait_for",
+      "label": "等波形关闭",
+      "kind": "window_gone",
+      "target": "回放文件信息读取",
+      "timeout": 8,
+      "interval": 0.5,
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "等待波形弹窗关闭(波形已加载)"
+    },
+    {
+      "type": "x_click",
+      "label": "设置",
+      "x_rel": 300,
+      "y_rel": 64,
+      "delay_before": 0.3,
+      "auto_focus": true,
+      "note": "点工具栏「设置」打开回放设置"
+    },
+    {
+      "type": "wait_for",
+      "label": "等设置弹窗",
+      "kind": "window",
+      "target": "回放设置",
+      "timeout": 6,
+      "interval": 0.5,
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "等待「回放设置」弹窗出现"
+    },
+    {
+      "type": "x_click",
+      "label": "CH1框",
+      "x_rel": 474,
+      "y_rel": 433,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 CH1 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "CH1值",
+      "text": "50",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "CH1 键入 50"
+    },
+    {
+      "type": "key_press",
+      "label": "CH1提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "CH1 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "CH2框",
+      "x_rel": 565,
+      "y_rel": 432,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 CH2 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "CH2值",
+      "text": "50",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "CH2 键入 50"
+    },
+    {
+      "type": "key_press",
+      "label": "CH2提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "CH2 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "CH3框",
+      "x_rel": 660,
+      "y_rel": 432,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 CH3 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "CH3值",
+      "text": "50",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "CH3 键入 50"
+    },
+    {
+      "type": "key_press",
+      "label": "CH3提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "CH3 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "CH4框",
+      "x_rel": 751,
+      "y_rel": 433,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 CH4 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "CH4值",
+      "text": "50",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "CH4 键入 50"
+    },
+    {
+      "type": "key_press",
+      "label": "CH4提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "CH4 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "CH5框",
+      "x_rel": 475,
+      "y_rel": 457,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 CH5 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "CH5值",
+      "text": "50",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "CH5 键入 50"
+    },
+    {
+      "type": "key_press",
+      "label": "CH5提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "CH5 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "CH6框",
+      "x_rel": 566,
+      "y_rel": 457,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 CH6 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "CH6值",
+      "text": "50",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "CH6 键入 50"
+    },
+    {
+      "type": "key_press",
+      "label": "CH6提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "CH6 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "CH7框",
+      "x_rel": 659,
+      "y_rel": 456,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 CH7 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "CH7值",
+      "text": "50",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "CH7 键入 50"
+    },
+    {
+      "type": "key_press",
+      "label": "CH7提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "CH7 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "CH8框",
+      "x_rel": 752,
+      "y_rel": 457,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 CH8 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "CH8值",
+      "text": "50",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "CH8 键入 50"
+    },
+    {
+      "type": "key_press",
+      "label": "CH8提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "CH8 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "最小峰值框",
+      "x_rel": 845,
+      "y_rel": 494,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 最小峰值 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "最小峰值值",
+      "text": "63",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "最小峰值 键入 63"
+    },
+    {
+      "type": "key_press",
+      "label": "最小峰值提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "最小峰值 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "PDT框",
+      "x_rel": 838,
+      "y_rel": 571,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 PDT 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "PDT值",
+      "text": "150",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "PDT 键入 150"
+    },
+    {
+      "type": "key_press",
+      "label": "PDT提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "PDT 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "HDT框",
+      "x_rel": 835,
+      "y_rel": 620,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 HDT 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "HDT值",
+      "text": "150",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "HDT 键入 150"
+    },
+    {
+      "type": "key_press",
+      "label": "HDT提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "HDT 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "HLT框",
+      "x_rel": 837,
+      "y_rel": 665,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 HLT 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "HLT值",
+      "text": "300",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "HLT 键入 300"
+    },
+    {
+      "type": "key_press",
+      "label": "HLT提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "HLT 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "下限频率框",
+      "x_rel": 1196,
+      "y_rel": 410,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 下限频率 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "下限频率值",
+      "text": "20000",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "下限频率 键入 20000"
+    },
+    {
+      "type": "key_press",
+      "label": "下限频率提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "下限频率 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "上限频率框",
+      "x_rel": 1199,
+      "y_rel": 436,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 上限频率 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "上限频率值",
+      "text": "400000",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "上限频率 键入 400000"
+    },
+    {
+      "type": "key_press",
+      "label": "上限频率提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "上限频率 回车提交"
+    },
+    {
+      "type": "x_click",
+      "label": "滤波门限框",
+      "x_rel": 1194,
+      "y_rel": 458,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点击 滤波门限 输入框"
+    },
+    {
+      "type": "key_press",
+      "label": "光标到末尾",
+      "keys": [
+        "end"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "End 光标到末尾"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace",
+        "backspace"
+      ],
+      "delay_before": 0.1,
+      "auto_focus": false,
+      "label": "退格清空",
+      "note": "Backspace x10 清空默认值"
+    },
+    {
+      "type": "key_type",
+      "label": "滤波门限值",
+      "text": "33",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "滤波门限 键入 33"
+    },
+    {
+      "type": "key_press",
+      "label": "滤波门限提交",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.25,
+      "auto_focus": false,
+      "note": "滤波门限 回车提交"
+    },
+    {
+      "type": "ensure_check",
+      "label": "滤波通道CH01",
+      "x_rel": 1116,
+      "y_rel": 578,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "勾选滤波通道 CH01 [ensure_check]"
+    },
+    {
+      "type": "ensure_check",
+      "label": "滤波通道CH02",
+      "x_rel": 1116,
+      "y_rel": 591,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "勾选滤波通道 CH02 [ensure_check]"
+    },
+    {
+      "type": "ensure_check",
+      "label": "滤波通道CH03",
+      "x_rel": 1116,
+      "y_rel": 604,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "勾选滤波通道 CH03 [ensure_check]"
+    },
+    {
+      "type": "ensure_check",
+      "label": "滤波通道CH04",
+      "x_rel": 1116,
+      "y_rel": 617,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "勾选滤波通道 CH04 [ensure_check]"
+    },
+    {
+      "type": "ensure_check",
+      "label": "滤波通道CH05",
+      "x_rel": 1116,
+      "y_rel": 630,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "勾选滤波通道 CH05 [ensure_check]"
+    },
+    {
+      "type": "ensure_check",
+      "label": "滤波通道CH06",
+      "x_rel": 1116,
+      "y_rel": 643,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "勾选滤波通道 CH06 [ensure_check]"
+    },
+    {
+      "type": "ensure_check",
+      "label": "滤波通道CH07",
+      "x_rel": 1116,
+      "y_rel": 656,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "勾选滤波通道 CH07 [ensure_check]"
+    },
+    {
+      "type": "ensure_check",
+      "label": "滤波通道CH08",
+      "x_rel": 1116,
+      "y_rel": 669,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "勾选滤波通道 CH08 [ensure_check]"
+    },
+    {
+      "type": "ensure_check",
+      "label": "零相位滤波",
+      "x_rel": 1118,
+      "y_rel": 485,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "勾选零相位延迟滤波器 [ensure_check]"
+    },
+    {
+      "type": "shot",
+      "file": "${sample}_03设置参数好",
+      "dir": "D:\\DS5_DATA_SendWave\\PICTURE",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "label": "截图存档",
+      "note": "${sample}_03设置参数好"
+    },
+    {
+      "type": "x_click",
+      "label": "保存",
+      "x_rel": 1436,
+      "y_rel": 417,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点设置页「保存」按钮(按坐标,非勾选)"
+    },
+    {
+      "type": "wait_for",
+      "label": "等另存为",
+      "kind": "window",
+      "target": "另存为",
+      "timeout": 6,
+      "interval": 0.5,
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "note": "等待「另存为」弹窗出现"
+    },
+    {
+      "type": "x_click",
+      "x_rel": 680,
+      "y_rel": 654,
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "label": "点文件名框",
+      "note": "点另存为文件名框(坐标,用户量)"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "ctrl",
+        "a"
+      ],
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "label": "全选文件名框",
+      "note": "Ctrl+A 全选文件名框"
+    },
+    {
+      "type": "key_type",
+      "text": "${sample}",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "label": "输入试样名",
+      "note": "键入试样名"
+    },
+    {
+      "type": "shot",
+      "file": "${sample}_04另存为命名好",
+      "dir": "D:\\DS5_DATA_SendWave\\PICTURE",
+      "delay_before": 0.2,
+      "auto_focus": false,
+      "label": "截图存档",
+      "note": "${sample}_04另存为命名好"
+    },
+    {
+      "type": "key_press",
+      "keys": [
+        "enter"
+      ],
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "label": "保存Enter",
+      "note": "Enter 保存 .par"
+    },
+    {
+      "type": "wait_for",
+      "kind": "window",
+      "target": "回放设置",
+      "timeout": 4.0,
+      "interval": 0.3,
+      "delay_before": 0.2,
+      "label": "置前设置",
+      "note": "wait_for 回放设置 置前设置对话框"
+    },
+    {
+      "type": "x_click",
+      "label": "设置确定",
+      "x_rel": 1474,
+      "y_rel": 694,
+      "delay_before": 0.3,
+      "auto_focus": false,
+      "note": "点设置页「确定」关闭设置"
+    },
+    {
+      "type": "ensure_check",
+      "label": "滤波",
+      "x_rel": 709,
+      "y_rel": 65,
+      "delay_before": 0.3,
+      "auto_focus": true,
+      "note": "勾选工具栏「滤波」复选框 [ensure_check]"
+    },
+    {
+      "type": "x_click",
+      "label": "回放",
+      "x_rel": 375,
+      "y_rel": 65,
+      "delay_before": 0.3,
+      "auto_focus": true,
+      "note": "点「回放」启动回放"
+    }
+  ],
+  "pre_actions": [],
+  "params": {
+    "sample": "S0-5"
+  },
+  "loop_count": 1,
+  "retry": 1,
+  "flow_note": "AE_DS5 声发射数据回放工作流(分支B 纯坐标)。\n前置(agent/cron 负责, 不在宏内): ①把 <试样>\\<DS文件夹> 移入 D:\\DS5_DATA(仅此一份); ②宏运行前会自动重启 AE_DS5(restart_ds5.py) 重置设置状态(见文末修复说明, 宏内每步 auto_focus 会置前)。\n宏内步骤: 波形文件→选条目→打开; 设置→填15参数(CH1-8门限=50, 最小峰=63, PDT/HDT/HLT=150/150/300, 带通=20000/400000Hz, 滤波门限=33); 勾滤波通道CH1-8+零相位; ⚠️设置页勾选勿混淆左右列: 左侧=门限通道(各通道阈值勾选), 右侧=滤波通道(带通滤波); 本宏 ensure_check 只勾【右侧】滤波通道CH01-08+零相位, 左侧门限通道由参数默认, 不点; 关键截图4张(01波形打开前/02波形文件弹窗/03设置参数好/04另存为命名好,存PICTURE); 保存→另存为填${sample}→保存(S)→设置确定; 勾滤波→点回放。\n后置(agent/cron 负责, 不在宏内): 等待回放结束弹窗(数小时)→先 ds5_win.py shot_end <试样名> 存 05回放结束弹窗 过程记录→点确定→把 D:\\DS5_DATA\\<DS文件夹> 移回原目录→下一份。\n关键: 原始数据只移动不删改; 另存为需在父目录 D:\\DS5_DATA_SendWave\\(勿建<试样名>子文件夹, 与.par同名会bug); 过程截图存 D:\\DS5_DATA_SendWave\\PICTURE\\。 ♻️恢复(卡住时最彻底): 若执行遇问题无法推进(弹窗异常/勾选不上/状态错乱), 用本宏目录 restart_ds5.py 关闭并重启 AE_DS5(桌面 AE_DS5.lnk / EXE D:\\DS5AE20240316aEXE\\AE_DS5.exe; 主动靶 gui_calibrate 可定位关闭按钮/图标), 回到干净初始状态后重跑本宏。⚠️会中断当前回放, 仅在确认卡住无法推进时使用。【2026-12-01 修复】滤波通道 CH01-08 勾选坐标由 (1110,586-677) 修正到勾选框中心 (1116,578-669)：原坐标读在勾选框下边缘、恒判未勾选(662>600)导致每次点击都翻转，出现间隔试样才勾选。并改为每次宏运行前先重启 AE_DS5(restart_ds5.py) 重置设置状态，确保滤波通道可靠勾选。重启会中断当前回放，cron 流程在确认上一份回放结束、数据移回后才跑宏，天然满足。",
+  "display": {
+    "window_rect": [
+      0,
+      0,
+      1920,
+      1032
+    ],
+    "scale": 1.0
+  }
+}

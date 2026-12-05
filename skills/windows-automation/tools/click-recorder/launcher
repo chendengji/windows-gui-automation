@@ -13,4 +13,4 @@ if [ ! -d "$ROOT" ]; then
   exit 1
 fi
 cd "$ROOT" || exit 1
-exec uv run python -m click_recorder.cli "$@"
+exec uv run --with pillow python -m click_recorder.cli "$@"

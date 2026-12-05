@@ -5,7 +5,7 @@
 
 | 场景 key | 宏文件 | 一句话用途 | 场景配套工具（宏目录） |
 |---|---|---|---|
-| `AE_DS5/回放` | `~/.pi/gui-macros/AE_DS5/回放/回放.json` | DS5 声发射数据回放（**104 步**点击序列，relative，参数化 `${sample}`） | `ds5_win.py`、`shot.py`、`ocr_progress.py` |
+| `AE_DS5/回放` | `~/.pi/gui-macros/AE_DS5/回放/回放.json` | DS5 声发射数据回放（**105 步**点击序列，relative，参数化 `${sample}`；关键过程截图 5 张：宏内 01波形打开前 / 02波形文件弹窗 / 03设置参数好 / 04另存为命名好，cron 在回放结束弹窗点确定前用 `ds5_win.py shot_end` 存 05回放结束弹窗，均存 `DS5_DATA_SendWave\PICTURE`）。**⚠️ 设置页勾选左右列勿混淆：左侧=门限通道（各通道阈值），右侧=滤波通道（带通）；宏 ensure_check 只勾【右侧】滤波通道CH01-08+零相位，左侧门限通道由参数默认不点。** ♻️ **卡住恢复（最彻底）：执行无法推进时用 `restart_ds5.py` 关闭重启 AE_DS5（桌面 `AE_DS5.lnk` / `D:\DS5AE20240316aEXE\AE_DS5.exe`；主动靶 gui_calibrate 可定位关闭按钮/图标），回干净状态后重跑宏；⚠️会中断当前回放，仅确认卡住时用。** | `ds5_win.py`、`shot.py`、`ocr_progress.py`、`verify_checkpoint.py`、`restart_ds5.py` |
 
 > ⚠️ **本表易与 `index.json` 漂移**：步数/参数/坐标模式以 `index.json`（`cr show <key>`）为**唯一真值**，本表只记「场景名 + 一句话 + 配套工具目录」，**不重复记步数等会变的事实**。增删场景时只改本表的「存在/不存在」，不改数据字段。
 

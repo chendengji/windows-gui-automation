@@ -293,19 +293,24 @@ def cmd_search(args) -> None:
 
 
 def _show_step(s) -> str:
-    if s.type == "x_click":
+    if s.type in ("x_click", "dblclick", "ensure_check"):
         if s.xf is not None and s.yf is not None:
             loc = f" 归一=({s.xf:.3f},{s.yf:.3f})"
         elif s.x_rel is not None:
             loc = f" 相对=({s.x_rel},{s.y_rel})"
         else:
             loc = ""
-        return f"点击 '{(s.label or '(未命名)')}' @({s.x},{s.y}){loc} {s.button}"
+        verb = {"x_click": "点击", "dblclick": "双击", "ensure_check": "勾选"}.get(s.type, "点击")
+        return f"{verb} '{(s.label or '(未命名)')}' @({s.x},{s.y}){loc} {s.button}"
     if s.type == "key_type":
         return f"键入 '{s.text}'"
+    if s.type == "key_press":
+        return f"按键 {'+'.join(s.keys)}"
     if s.type == "wait_for":
         return f"等待[{s.kind}] '{s.target}' ({s.timeout}s)"
-    return f"按键 {'+'.join(s.keys)}"
+    if s.type == "shot":
+        return f"截图 '{s.file}' -> {s.dir}"
+    return f"[{s.type}] '{(getattr(s, 'label', '') or '')}'"
 
 
 def cmd_show(args) -> None:
