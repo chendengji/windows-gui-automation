@@ -33,6 +33,7 @@ from click_recorder.player import replay
 # 敏感值用 env: 前缀，运行时取环境变量，**不要硬编码密码**
 PARAMS = {
     "sample": 'S0-5',
+    "filter": 'on',   # on=勾滤波通道/零相位/滤波(原始数据回放); off=跳过全部滤波勾选(去噪数据已含带通滤波,不再二次滤波)
 }
 
 MACRO_PATH = r"C:\Users\hello\.pi\gui-macros\AE_DS5\回放\回放.json"
@@ -170,6 +171,15 @@ def main():
     if args.loop > 0:
         macro.loop_count = args.loop
     macro.retry = max(macro.retry, args.retry)
+
+    # ★ filter=off：去噪数据已含带通滤波(20k~400kHz)，回放不再勾滤波框(滤波通道CH01-08/零相位滤波/滤波)，
+    #   只剔除 ensure_check 勾选步骤；频率/门限字段保留(无勾选时惰性，不影响)。数值结果与原始回放流程一致。
+    if str(macro.params.get("filter", "on")).lower() in ("off", "0", "false"):
+        before = len(macro.steps)
+        macro.steps = [s for s in macro.steps
+                       if not (s.label.startswith("滤波通道") or s.label == "零相位滤波" or s.label == "滤波")]
+        print(f"[filter=off] 已剔除 {before - len(macro.steps)} 个滤波勾选步骤(滤波通道/零相位/滤波)，"
+              f"剩余 {len(macro.steps)} 步(频率/门限字段保留)")
 
     # ★ agent 升级点：在此补条件分支 / 数据源 / 失败判定
     #   例：先读 CSV 得到参数填进 overrides；或在 pre_actions 前插入 wait_for；
