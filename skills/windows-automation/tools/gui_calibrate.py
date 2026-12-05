@@ -68,10 +68,7 @@ except ImportError:
     sys.exit(2)
 
 # 复用 flash_overlay 原语（点击穿透 + 置顶 + 不抢焦点）
-# 包重组后 wmcp_reminder 位于 ../screen-reminder/，须显式加入 sys.path（引用漂移修复）
-_SR_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "screen-reminder")
-if _SR_DIR not in sys.path:
-    sys.path.insert(0, _SR_DIR)
+# wmcp_reminder 与 gui_calibrate.py 同处 tools/，Python 已把脚本目录加入 sys.path，无需注入
 from wmcp_reminder import flash_overlay as _fo  # noqa: E402
 
 # ---------------------------------------------------------------------------
