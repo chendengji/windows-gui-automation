@@ -2,10 +2,18 @@ import { type ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { spawn } from "node:child_process";
 import * as path from "node:path";
+import * as os from "node:os";
+import * as fs from "node:fs";
 
 // 屏幕悬浮界面提醒脚本（四边呼吸发光边框 + 顶部居中面板；不抢焦点 / 鼠标穿透 / 自动淡出）
-// 相对扩展自身定位（__dirname=<pkg>/extensions），技能搬家或改 tools/ 布局都无需改这里
-const SCRIPT = path.join(__dirname, "..", "skills", "windows-automation", "tools", "screen_reminder.py");
+// 实现代码已归一到 windows-automation 技能文件夹（单一副本，勿在 packages/ 下再放一份）
+// 定位：优先相对扩展自身（技能随包分发时成立）→ 回退本机安装路径（扩展单独安装时成立）
+// 这样改 tools/ 布局或换安装位置都不需改本文件
+const REL = path.join(__dirname, "..", "skills", "windows-automation", "tools", "screen_reminder.py");
+const FALLBACK = path.join(os.homedir(), ".agents", "skills", "windows-automation", "tools", "screen_reminder.py");
+const SCRIPT = fs.existsSync(REL) ? REL : FALLBACK;
+// 本机可能没有系统 python，优先使用 uv 创建的专用 venv（含 pywin32 + pillow）
+const VENV_PY = path.join(os.homedir(), ".pi", "agent", "venvs", "screen-reminder", "Scripts", "python.exe");
 
 // 自动感知已由守护进程承担（screen_reminder.py 自行监控 pi session，
 // 检测 automation_* 工具调用并自动变换提示文字）——扩展只负责：
@@ -16,15 +24,19 @@ function runScript(args: string[]) {
   const trySpawn = (cmd: string) =>
     spawn(cmd, [SCRIPT, ...args], { detached: true, stdio: "ignore", windowsHide: true }).unref();
   try {
-    trySpawn("python");
+    trySpawn(VENV_PY);
   } catch {
     try {
-      trySpawn("py");
+      trySpawn("python");
     } catch {
       try {
-        trySpawn("python3");
+        trySpawn("py");
       } catch {
-        /* ignore */
+        try {
+          trySpawn("python3");
+        } catch {
+          /* ignore */
+        }
       }
     }
   }
