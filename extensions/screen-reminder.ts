@@ -2,10 +2,10 @@ import { type ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { spawn } from "node:child_process";
 import * as path from "node:path";
-import * as os from "node:os";
 
 // 屏幕悬浮界面提醒脚本（四边呼吸发光边框 + 顶部居中面板；不抢焦点 / 鼠标穿透 / 自动淡出）
-const SCRIPT = path.join(os.homedir(), ".pi", "agent", "packages", "windows-gui-automation", "skills", "windows-automation", "tools", "screen-reminder", "screen_reminder.py");
+// 相对扩展自身定位（__dirname=<pkg>/extensions），技能搬家或改 tools/ 布局都无需改这里
+const SCRIPT = path.join(__dirname, "..", "skills", "windows-automation", "tools", "screen_reminder.py");
 
 // 自动感知已由守护进程承担（screen_reminder.py 自行监控 pi session，
 // 检测 automation_* 工具调用并自动变换提示文字）——扩展只负责：

@@ -27,7 +27,7 @@ python screen_reminder.py status / stop
 - 优先用 agent 工具 `screen_reminder`（`start`/`set`/`status`/`stop`），零输出零等待；脚本化时才走命令行。
 - `set` **零输出零等待**，勿解析其 stdout；daemon 自管生命周期。
 - 显示面板只有一行操作文字，无固定副标题。
-- 依赖 `wmcp_reminder/`（同目录）；extension `~/.pi/agent/packages/screen-reminder/extensions/screen-reminder.ts` 的 `SCRIPT` 指向本目录（**包目录只放 loader，不放 python 实现**）。
+- 依赖 `wmcp_reminder/`（同目录）；pi 扩展 `extensions/screen-reminder.ts` 以 `__dirname` **相对自身**定位本目录（不硬编码 `$HOME`），技能搬家/改布局无需改扩展。**包目录只放 loader，不放 python 实现**。
 - 详见 SKILL.md §六。
 
 ## 三、主动靶（`tools/gui_calibrate.py`，路 C 核心）
@@ -77,7 +77,7 @@ cr rebase WPS/导出pdf                           # 坐标改造（换显示器�
 
 **OCR 依赖**（`ocr_text.py`/`gui_calibrate.py scan`/`locate` 需要）：
 `--with winrt-runtime --with winrt-Windows.Foundation --with winrt-Windows.Globalization --with winrt-Windows.Media.Ocr --with winrt-Windows.Graphics.Imaging --with winrt-Windows.Storage.Streams`
-`gui_calibrate.py scan`/`locate` 用 **rapidocr_onnxruntime**（不是 winrt）：`uv run --with numpy --with pillow --with rapidocr_onnxruntime python gui_calibrate.py …`；红点复核（`--verify`）需 `wmcp_reminder`，已由 `../screen-reminder` 注入 sys.path（见 gui_calibrate.py 顶部修复）。
+`gui_calibrate.py scan`/`locate` 用 **rapidocr_onnxruntime**（不是 winrt）：`uv run --with numpy --with pillow --with rapidocr_onnxruntime python gui_calibrate.py …`；红点复核（`--verify`）需 `wmcp_reminder`（与 `gui_calibrate.py` 同目录，Python 自动解析，无需 sys.path 注入）。
 
 ## 五、MCP 工具（windows-computer-use，服务端，路 A）
 
