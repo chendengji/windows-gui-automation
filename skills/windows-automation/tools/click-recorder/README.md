@@ -57,7 +57,7 @@
 
 ```bash
 # 统一用启动器（与当前目录无关；CLICK_RECORDER_HOME 可覆盖安装位置）
-alias cr='bash ~/.pi/agent/scripts/click-recorder'   # 与目录无关
+alias cr='bash ~/.pi/agent/packages/windows-gui-automation/skills/windows-automation/tools/click-recorder/launcher'   # 与目录无关
 
 # 录制入库（统一命名：软件名 + 场景名）
 cr record --software 示例软件 --scene 导出pdf

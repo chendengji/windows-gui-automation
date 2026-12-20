@@ -16,7 +16,7 @@ screen_reminder_auto.py — pywinauto 脚本自动亮起界面提醒
     with screen_reminder_auto.task("正在执行论文批量导出"):
         ...  # 操作期间界面提醒常亮，结束后自动关闭
 
-依赖：本机 screen_reminder.py 守护（~/.pi/agent/scripts/screen_reminder.py）。
+依赖：同目录的 screen_reminder.py 守护（脚本按自身位置定位，不依赖绝对路径）。
 import 时自动确保守护在跑（幂等）。
 """
 import os
@@ -24,8 +24,7 @@ import sys
 import time
 import subprocess
 
-SCRIPT = os.path.join(os.path.expanduser('~'), '.pi', 'agent',
-                      'scripts', 'screen_reminder.py')
+SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'screen_reminder.py')
 
 _last = [0.0]
 

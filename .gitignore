@@ -1,11 +1,19 @@
+# 环境（uv sync 可重建，不打包）
+.venv/
+**/.venv/
+venv/
+node_modules/
+
+# Python
 __pycache__/
 *.pyc
 *.pyo
-*.bak-*
-.venv/
-venv/
 *.egg-info/
 build/
 dist/
+
+# 临时 / 备份 / 测试产物
+*.bak-*
+*.tmp
 *.log
 shots/

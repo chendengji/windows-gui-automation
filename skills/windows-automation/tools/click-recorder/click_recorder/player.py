@@ -35,9 +35,11 @@ from .model import (BaseStep, ClickStep, KeyStep, Macro, ShotStep, WaitForStep, 
 # 任何宏重放都免费获得状态提示。fire-and-forget：零输出零等待，缺失脚本时静默跳过，
 # 绝不拖慢或阻断重放。
 # ---------------------------------------------------------------------------
-_REMINDER_SCRIPT = os.path.join(
-    os.path.expanduser("~"), ".pi", "agent", "scripts", "screen_reminder.py"
-)
+# 拍平布局：tools/screen_reminder.py（相对自身定位，不依赖 ~/.pi/agent/scripts 旧副本）
+_REMINDER_SCRIPT = os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "..", "..", "screen_reminder.py",
+))
 _last_remind = [0.0]
 _REMIND_THROTTLE = 0.5  # 秒，避免高频闪烁
 
